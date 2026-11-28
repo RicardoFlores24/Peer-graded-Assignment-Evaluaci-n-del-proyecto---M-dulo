@@ -1,0 +1,42 @@
+<div class="row">
+  <div class="col-md-5 mb-4">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5">Agregar nota</h2>
+
+        <form [formGroup]="formulario" (ngSubmit)="agregar()">
+          <div class="mb-3">
+            <label for="texto" class="form-label">Texto de la nota</label>
+            <input
+              type="text"
+              id="texto"
+              class="form-control"
+              formControlName="texto">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </form>
+
+        <hr>
+        <p class="small">{{ servicio.mensaje() }}</p>
+        <button class="btn btn-secondary btn-sm" (click)="verDatosLocales()">
+          Consultar Dexie
+        </button>
+        <p class="mt-2 mb-0">{{ mensajeDb }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 mb-0">Notas guardadas en Redux</h2>
+      <button class="btn btn-outline-danger btn-sm" (click)="salir()">Salir</button>
+    </div>
+
+    <ul class="list-group">
+      <li class="list-group-item" *ngFor="let nota of (notas$ | async)">
+        {{ nota.texto }}
+      </li>
+    </ul>
+  </div>
+</div>
